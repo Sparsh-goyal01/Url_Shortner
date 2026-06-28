@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+        }
+        table{
+            border-radius: 5%;
+
+        }
+        a{
+            color: black;
+        }
+
+
+    </style>
+</head>
+<body>
+    <h1>URL SHORTNER</h1>
+    <div>
+    <% if (locals.id) { %>
+         Short Url Generated: <a href="/url/<%= id %>" target="_blank">/url/<%= id %></a>
+    <% } %>
+    </div>
+    <br>
+    <div>
+        <form method="post" action="/url">
+            <label>Enter Original Url:</label>
+            <input type="url" name="url" placeholder="https://example.com" required>
+            <button type="submit">Generate</button>
+        </form>
+    </div>
+    <br><br>
+    <div>
+        <% if (locals.urls && urls.length > 0) { %> 
+            <table border="2" style="margin: 0 auto; width: 60%;">
+                <thead>
+                    <tr>
+                        <th>S.No.</th>
+                        <th>ShortId</th>
+                        <th>RedirectUrl</th>
+                        <th>Total Clicks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% urls.forEach((url, index) => { %>
+                     <tr>
+                        <td><%= index+1 %></td>
+                        <td><%= url.shortId %></td>
+                        <td><%= url.redirectedUrl %></td>
+                        <td><%= url.visitHistory ? url.visitHistory.length : 0 %></td>
+                     </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+
+</body>
+</html>
