@@ -17,7 +17,7 @@ async function generateShortUrl(req, res) {
   const shortId = nanoid(8);
   await URL.create({
     shortId: shortId,
-    redirectedUrl: body.url,
+    redirectURL: body.url,
     visitHistory: [],
   });
 
@@ -43,7 +43,7 @@ async function getShortUrl(req, res) {
       error: "short url not found",
     });
   }
-  res.redirect(entry.redirectedUrl);
+  res.redirect(entry.redirectURL);
 }
 
 module.exports = {

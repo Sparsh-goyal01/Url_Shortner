@@ -7,11 +7,11 @@ const urlSchema = mongoose.Schema(
       required: true,
       unique: true,
     },
-    redirectedUrl: {
+    redirectURL: {
       type: String,
       required: true,
     },
-    visitHistory: [{ timestamps: { type: Number } }],
+    visitHistory: [{ timestamp: { type: Number } }],
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "users",

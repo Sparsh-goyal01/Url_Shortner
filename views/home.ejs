@@ -23,7 +23,7 @@
     <h1>URL SHORTNER</h1>
     <div>
     <% if (locals.id) { %>
-         Short Url Generated: <a href="/url/<%= id %>" target="_blank">/url/<%= id %></a>
+         Short Url Generated: <a href="/url/<%= id %>" target="_blank">localhost:8005/url/<%= id %></a>
     <% } %>
     </div>
     <br>
@@ -52,7 +52,7 @@
                      <tr>
                         <td><%= index+1 %></td>
                         <td><%= url.shortId %></td>
-                        <td><%= url.redirectedUrl %></td>
+                        <td><%= url.redirectURL %></td>
                         <td><%= url.visitHistory ? url.visitHistory.length : 0 %></td>
                      </tr>
                     <% }) %>
